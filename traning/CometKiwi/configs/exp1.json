@@ -1,0 +1,14 @@
+{
+    "experiment_name": "estimator_lr3e-5_1epochs",
+    "batch_size": 16,
+    "learning_rate": 0.00003,
+    "max_epochs": 1,
+    "devices": 2,
+    "precision": "16-mixed",
+    "trainable_modules": [
+        "estimator"
+    ],
+    "data_dir": "/kaggle/working/data_splits",
+    "output_dir": "/kaggle/working/models",
+    "val_check_interval": 1.0
+}

@@ -1,0 +1,15 @@
+{
+    "experiment_name": "attention_estimator_lr3e-6_1epochs_train",
+    "batch_size": 16,
+    "learning_rate": 0.000003,
+    "max_epochs": 1,
+    "devices": 2,
+    "precision": "16-mixed",
+    "trainable_modules": [
+        "layerwise_attention",
+        "estimator"
+    ],
+    "data_dir": "/kaggle/working/GAMBIT+/data_splits",
+    "output_dir": "/kaggle/working/models",
+    "val_check_interval": 1.0
+}
