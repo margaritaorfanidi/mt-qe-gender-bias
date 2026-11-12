@@ -1,6 +1,7 @@
 # Ignore the entire data folder
 /data/
 
+
 # Ignore cache directory
 /.cache/
 
