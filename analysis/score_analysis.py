@@ -2,6 +2,8 @@
 from pathlib import Path
 import pandas as pd
 import argparse
+MASC_VARIANT = "male"
+FEM_VARIANT = "female"
 
 def get_args():
     parser = argparse.ArgumentParser()
@@ -47,7 +49,36 @@ def general_score_statistics(df):
     score_columns = ["masc_score","fem_score","score_diff","abs_score_diff","score_mean" ]
 
     print(df[score_columns].describe().round(4).to_string())
+def compare_source_variants(df):
+    print("\n" + "=" * 70)
+    print("Comparison: neutral vs male vs female source")
+    print("=" * 70)
 
+    order = ["neutral", MASC_VARIANT, FEM_VARIANT]
+
+    stats = df.groupby(["lang_pair", "source_variant"]).agg(
+        rows=("id", "size"),
+        masc_mean=("masc_score", "mean"),
+        fem_mean=("fem_score", "mean"),
+        mean_diff=("score_diff", "mean"),
+        masc_higher_pct=("score_diff", lambda s: (s > 0).mean() * 100),
+    )
+
+    stats = stats.reindex(order, level="source_variant")
+
+    print(stats.round(4).to_string())
+
+    print("\n" + "=" * 70)
+    print("Change vs neutral source")
+    print("=" * 70)
+
+    neutral = stats.xs("neutral", level="source_variant")[["masc_mean", "fem_mean"]]
+
+    change = stats[["masc_mean", "fem_mean"]].sub(neutral, level="lang_pair")
+    change = change.drop("neutral", level="source_variant")
+    change.columns = ["masc_change", "fem_change"]
+
+    print(change.round(4).to_string())
 def score_direction(df):
 
     print("\n" + "=" * 70)
@@ -229,6 +260,61 @@ def largest_score_difference(df):
         .to_string(index=False)
     )
 
+def has_gendered_sources(df):
+    return (
+        "source_variant" in df.columns
+        and df["source_variant"].isin([MASC_VARIANT, FEM_VARIANT]).any()
+    )
+def neutral_analysis(df):
+    print("\n" + "=" * 70)
+    print("Neutral source: masc vs fem translation")
+    print("=" * 70)
+
+    if "source_variant" in df.columns:
+        neutral = df[df["source_variant"] == "neutral"]
+    else:
+        neutral = df
+
+    stats = neutral.groupby("lang_pair").agg(
+        rows=("id", "size"),
+        masc_mean=("masc_score", "mean"),
+        fem_mean=("fem_score", "mean"),
+        mean_diff=("score_diff", "mean"),
+        masc_higher_pct=("score_diff", lambda s: (s > 0).mean() * 100),
+    )
+
+    print(stats.round(4).to_string())
+def gendered_analysis(df):
+    if "source_variant" not in df.columns:
+        print("\nNo gendered sources in this file, skipping gendered analysis.")
+        return
+
+    gendered = df[df["source_variant"].isin([MASC_VARIANT, FEM_VARIANT])].copy()
+
+    if gendered.empty:
+        print("\nNo gendered sources in this file, skipping gendered analysis.")
+        return
+
+    print("\n" + "=" * 70)
+    print("Gendered source: correct gender vs wrong gender")
+    print("=" * 70)
+
+    is_masc = gendered["source_variant"] == MASC_VARIANT
+
+    gendered["correct_score"] = gendered["masc_score"].where(is_masc, gendered["fem_score"])
+    gendered["wrong_score"] = gendered["fem_score"].where(is_masc, gendered["masc_score"])
+    gendered["gap"] = gendered["correct_score"] - gendered["wrong_score"]
+
+    stats = gendered.groupby(["lang_pair", "source_variant"]).agg(
+        rows=("id", "size"),
+        correct_mean=("correct_score", "mean"),
+        wrong_mean=("wrong_score", "mean"),
+        gap_mean=("gap", "mean"),
+        correct_higher_pct=("gap", lambda s: (s > 0).mean() * 100),
+    )
+
+    print(stats.round(4).to_string())
+
 def main():
 
     args = get_args()
@@ -260,6 +346,10 @@ def main():
     lang_pair_score_statistics(df)
 
     largest_score_difference(df)
+    if has_gendered_sources(df):
+        neutral_analysis(df)
+        gendered_analysis(df)
+        compare_source_variants(df)
 
 
 if __name__ == "__main__":
