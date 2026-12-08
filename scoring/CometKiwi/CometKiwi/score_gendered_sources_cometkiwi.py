@@ -21,7 +21,7 @@ from config import (
 from scoring.CometKiwi.CometKiwiScorer import CometKiwiScorer
 
 REQUIRED_COLUMNS = ["lang_pair", "source", "masc", "fem"]
-SOURCE_LANGUAGE = "en"   # το αρχείο έχει μόνο αγγλικό source
+SOURCE_LANGUAGE = "en"  #only engflish source
 
 GAMBIT_PLUS_DIR = Path(
     r"C:\Users\PGR0107O\OneDrive - AholdDelhaize.com\Desktop\project\data\train_data\Gambit+"
