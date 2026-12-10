@@ -1,8 +1,12 @@
+
 import argparse
+import sys
 from pathlib import Path
 
 import torch
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
 from qe_metrics.CometKiwiQEMetric import CometKiwiQEMetric
 
 from datasets.GenderDataset import GenderDataset
@@ -13,7 +17,6 @@ from evaluators.GeneralEvaluator import GeneralEvaluator
 
 from statistic_analysis.GenderStatistics import GenderStatistics
 from statistic_analysis.GeneralStatistics import GeneralStatistics
-
 from qe_metrics.QEMetricType import QEMetricType
 
 from utils.Utils import save_experiment_json
@@ -140,12 +143,12 @@ def main():
 
         result = evaluator.evaluate()
 
-        score_data = GeneralStatistics.GeneralStatistics.compute_scores(
+        score_data = GeneralStatistics.compute_scores(
             result["predicted_score"],
             dataset.scores,
         )
 
-        summary = GeneralStatistics.GeneralStatistics.summarize(score_data)
+        summary = GeneralStatistics.summarize(score_data)
        
     # Output filenames
 

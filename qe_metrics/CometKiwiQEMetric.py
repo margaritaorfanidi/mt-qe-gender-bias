@@ -4,6 +4,8 @@ from comet import (
 )
 from comet.models import UnifiedMetric
 
+from config import HF_CACHE_DIR
+
 from .BaseQEMetric import BaseQEMetric
 
 
@@ -29,8 +31,7 @@ class CometKiwiQEMetric(BaseQEMetric):
         if model_name is None:
             model_name = cls.DEFAULT_MODEL
 
-        model_path = download_model(model_name)
-
+        model_path = download_model(model_name, saving_directory=HF_CACHE_DIR)
         model = comet_load_from_checkpoint(model_path)
         model.eval()
 

@@ -14,7 +14,5 @@ class BaseQEMetric:
         raise NotImplementedError
 
     @classmethod
-    def load_from_pretrained(cls, model_name):
+    def load_from_checkpoint(cls, checkpoint_path):
         raise NotImplementedError
-
-

@@ -1,5 +1,5 @@
 # for each new category of evaluation 
-# we need to create a class dataset correxponding to the 
+# we need to create a class dataset corresponding to the 
 # evaluation we want to perform 
 # the dataset must be an parquet file  with specific columns 
 
