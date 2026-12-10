@@ -1,10 +1,11 @@
 # Ignore the entire data folder
 /data/
 
+
 # Ignore cache directory
 /.cache/
 
-./datasets_builders/.venv/
+./data_preparation/evaluation/.venv/
 
 # Ignore Python virtual environments
 .venv/
