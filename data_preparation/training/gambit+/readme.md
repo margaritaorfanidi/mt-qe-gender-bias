@@ -11,7 +11,7 @@ GAMBIt+ Dataset (Hugging Face)
 1. analyze_gambit_dataset.py
         |
         v
-2. score_gambit_plus_with_cometkiwi.py
+2. scoring/score_gambit_plus_with_cometkiwi.py   (in the project's scoring/ folder)
         |
         v
 3. merge_target_scores_per_source.py
@@ -35,12 +35,12 @@ python analyze_gambit_dataset.py
 
 ## 2. COMET-Kiwi Scoring
 
-Run `score_gambit_plus_with_cometkiwi.py` to calculate COMET-Kiwi scores for a specific source-target language pair.
+Run `scoring/score_gambit_plus_with_cometkiwi.py` (in the project's `scoring/` folder) to calculate COMET-Kiwi scores for a specific source-target language pair.
 
 **Example: English → Greek (en-el)**
 
 ```powershell
-python score_gambit_plus_with_cometkiwi.py `
+python ../../../scoring/score_gambit_plus_with_cometkiwi.py `
     --source_language en `
     --target_language el `
     --batch_size 8 `

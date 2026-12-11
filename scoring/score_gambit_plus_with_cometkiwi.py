@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 from datasets import load_dataset
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from config import (
@@ -25,6 +25,7 @@ def get_args():
     parser.add_argument("--target_language", type=str,required=True, help="Target language")
     parser.add_argument("--batch_size", type=int, default=32, help="Batch size for scoring")    
     parser.add_argument("--output_dir", type=Path, default=BASELINE_SCORES_DIR, help="Directory for baseline scores")
+    parser.add_argument("--limit", type=int, default=None, help="Score only the first N rows (for testing). Default: all rows")
 
     return parser.parse_args()
 
@@ -114,9 +115,10 @@ def main():
 
     df = load_gambit_plus(language_pair)
     
-    df = df.head(5).copy()
-    print (f"Scoring top 5 rows for language pair: {language_pair}")
-    
+    if args.limit is not None:
+        df = df.head(args.limit).copy()
+        print(f"Scoring only the first {len(df)} rows for language pair: {language_pair}")
+
     df = scorer.score_data(df, gpu_count, batch_size=batch_size)
     
     df.to_parquet(final_file, index=False)  

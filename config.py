@@ -14,9 +14,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 # Data
 # ============================================================
 
-DATA_DIR = PROJECT_ROOT / "data" / "train_data"
+DATA_DIR = PROJECT_ROOT / "Data" / "train_data"
 
-BASELINE_SCORES_DIR = DATA_DIR / "baseline_scores"
+BASELINE_SCORES_DIR = DATA_DIR / "Gambit+" / "baseline_scores"
 
 DATA_SPLITS_DIR = DATA_DIR / "data_splits"
 
